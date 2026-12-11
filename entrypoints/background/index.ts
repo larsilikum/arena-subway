@@ -54,15 +54,15 @@ export default defineBackground(() => {
   let funMode: boolean = false
 
   // get mode Times from storage
-  storage.getItem<number>('local:commutingTime').then(cTime => {
-    if (cTime !== null) modeTimes.commuting = cTime
+  storage.getItem<number>('local:commutingTime').then((cTime) => {
+    if (cTime !== null) modeTimes.commuting = cTime * 1000
   })
 
-  storage.getItem<number>('local:restingTime').then(rTime => {
-    if (rTime !== null) modeTimes.resting = rTime
+  storage.getItem<number>('local:restingTime').then((rTime) => {
+    if (rTime !== null) modeTimes.resting = rTime * 1000
   })
 
-  storage.getItem<boolean>('local:funMode').then(fM => {
+  storage.getItem<boolean>('local:funMode').then((fM) => {
     if (fM !== null) funMode = fM
   })
 

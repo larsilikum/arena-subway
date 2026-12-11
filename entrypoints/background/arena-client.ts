@@ -14,7 +14,7 @@ import { parseChannelContents } from '@/types/type_conversions'
 // how many contents to fetch from a channel at once
 export const PER = getAppConfig().per
 
-const userAgentString = 'arena-rail/1.0 (rail.lars.garden)'
+const userAgentString = 'arena-rail/1.0.3 (rail.lars.garden)'
 
 let loggedIn: boolean | null = null
 
