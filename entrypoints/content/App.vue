@@ -175,10 +175,19 @@ async function fetchLines() {
   const title = document.title
   url.value = window.location.href
   try {
-    browser.runtime.sendMessage({
-      type: "fetchLines",
-      value: { title, url: url.value }
-    })
+    // if we are on a are.na channel fetch this channel
+    if (urlIsArenaChannel.value) {
+      browser.runtime.sendMessage({
+        type: "getLine",
+        // are.na channel routes are always /username/channel-slug
+        value: { slug: window.location.pathname.split('/')[2] }
+      })
+    } else {
+      browser.runtime.sendMessage({
+        type: "fetchLines",
+        value: { title, url: url.value }
+      })
+    }
     searched.value = true
   } catch (error) {
     console.error("failed to fetch lines:", error)
@@ -211,14 +220,7 @@ onMounted(async () => {
 
   urlIsArenaChannel.value = isAreNaChannel()
 
-  // if we are on a are.na channel fetch this channel
-  if (urlIsArenaChannel.value) {
-    browser.runtime.sendMessage({
-      type: "getLine",
-      // are.na channel routes are always /username/channel-slug
-      value: { slug: window.location.pathname.split('/')[2] }
-    })
-  } else if (commuting.value) {
+  if (commuting.value) {
     // search for block with this title in are.na
     fetchLines()
   }
@@ -414,7 +416,8 @@ onBeforeUnmount(() => {
       <div class="button-container" v-if="!commuting && displayLine && displayLine.contents?.length && lineOpen">
         <button v-if="stationIndex !== 0" @click="startRide('backwards')"
           aria-label="start ride towards beginning of line">
-          <img :src="getImgUrl('/svg/next.svg')" class="next-icon backwards next-svg-icon" /> <span>{{ displayLine.contents[0]?.title }}</span>
+          <img :src="getImgUrl('/svg/next.svg')" class="next-icon backwards next-svg-icon" /> <span>{{
+            displayLine.contents[0]?.title }}</span>
         </button>
         <button v-if="stationIndex < displayLine.contents.length - 1 && displayLine.contents.length > 0"
           @click="startRide('forwards')" aria-label="start ride towards end of line">
